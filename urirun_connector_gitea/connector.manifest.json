@@ -1,0 +1,24 @@
+{
+  "id": "gitea",
+  "name": "Gitea / Forgejo",
+  "status": "available",
+  "category": "DevOps",
+  "summary": "Governed Gitea and Forgejo repository, pull-request, and branch operations.",
+  "description": "A shared Gitea-compatible adapter implementing normalized forge snapshots and exact-head mutation receipts.",
+  "install": {"mode": "urirun-extra", "pipSpec": "urirun-connector-gitea @ git+https://github.com/urirun-connectors/urirun-connector-gitea.git@main"},
+  "provenance": "verified",
+  "publisher": {"name": "if-uri", "url": "https://ifuri.com", "github": "https://github.com/urirun-connectors"},
+  "docsUrl": "https://github.com/urirun-connectors/urirun-connector-gitea",
+  "keywords": ["git", "gitea", "forgejo", "pull-request", "forge"],
+  "uriSchemes": ["gitea"],
+  "routes": [
+    "gitea://host/auth/query/status",
+    "gitea://host/repository/query/snapshot",
+    "gitea://host/change-request/command/close",
+    "gitea://host/branch/command/archive",
+    "gitea://host/branch/command/delete",
+    "gitea://host/branch/command/restore",
+    "gitea://host/doctor/query/report"
+  ],
+  "adapterKinds": ["remote-http"]
+}

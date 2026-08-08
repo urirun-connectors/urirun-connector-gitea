@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urirun-connector-gitea"
+version = "0.1.0"
+description = "Gitea and Forgejo URI Process connector with normalized forge receipts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{name = "if-uri"}]
+dependencies = ["urirun>=0.4.14", "urirun-connector-forge @ git+https://github.com/urirun-connectors/urirun-connector-forge.git@main"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+urirun-connector-gitea = "urirun_connector_gitea.core:main"
+
+[project.entry-points."urirun.bindings"]
+gitea = "urirun_connector_gitea.core:urirun_bindings"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["urirun_connector_gitea*"]
+
+[tool.setuptools.package-data]
+urirun_connector_gitea = ["connector.manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
