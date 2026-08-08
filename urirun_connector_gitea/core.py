@@ -9,7 +9,10 @@ from importlib.metadata import version
 from typing import Any
 
 import urirun
-from urirun_connector_forge import ForgeHttpClient, operation_receipt, repository_identity, require_ref, require_sha
+from urirun_connector_forge import (
+    ForgeHttpClient, account_twin, operation_receipt, repository_identity,
+    require_ref, require_sha, twin_fact,
+)
 
 CONNECTOR_ID = "gitea"
 _make_connector = getattr(urirun, "connector", None) or importlib.import_module("urirun._connector").connector
@@ -55,6 +58,65 @@ def auth_status() -> dict[str, Any]:
         return urirun.ok(authenticated=True, provider="gitea", username=user.get("login", ""))
     except (RuntimeError, ValueError) as error:
         return urirun.fail(str(error), authenticated=False, provider="gitea")
+
+
+def _pages(client: ForgeHttpClient, path: str, max_items: int) -> tuple[list[Any], bool, int]:
+    rows: list[Any] = []
+    page = 1
+    requests = 0
+    while len(rows) < max_items:
+        page_size = min(50, max_items - len(rows))
+        _, payload, headers = client.request("GET", path, query={"page": page, "limit": page_size})
+        requests += 1
+        rows.extend(payload)
+        has_more = str(headers.get("X-HasMore") or headers.get("x-hasmore") or "").lower() == "true"
+        if len(payload) < page_size and not has_more:
+            return rows[:max_items], True, requests
+        page += 1
+    return rows[:max_items], False, requests
+
+
+@conn.handler("account/query/twin", isolated=True, meta={"label": "Map visible Gitea or Forgejo resources"})
+def account_query_twin(max_items: int = 1000, instance_id: str = "") -> dict[str, Any]:
+    try:
+        if not 1 <= int(max_items) <= 5000:
+            raise ValueError("forge_twin_limit_invalid")
+        client = _client()
+        _, user, _ = client.request("GET", "/user")
+        organizations, organizations_complete, organization_requests = _pages(client, "/user/orgs", int(max_items))
+        repositories, repositories_complete, repository_requests = _pages(client, "/user/repos", int(max_items))
+        api_url = os.environ.get("GITEA_API_URL", "https://gitea.com/api/v1")
+        binding = instance_id.strip() or urllib.parse.urlparse(api_url).netloc or "gitea"
+        twin = account_twin(
+            provider="gitea", instance_id=binding,
+            subject={"id": str(user.get("id", "")), "username": user.get("login", ""),
+                     "display_name": user.get("full_name", ""), "account_type": "user"},
+            scopes=[{
+                "id": f"organization:{row.get('id')}", "name": row.get("username", ""),
+                "kind": "organization", "role": "member", "private": row.get("visibility") == "private",
+                "url": row.get("website", ""), "parent_id": "",
+            } for row in organizations],
+            repositories=[{
+                "id": f"repository:{row.get('id')}", "full_name": row.get("full_name", ""),
+                "scope_id": f"owner:{(row.get('owner') or {}).get('id', '')}",
+                "project_id": "", "default_branch": row.get("default_branch") or "",
+                "visibility": "private" if row.get("private") else "public",
+                "archived": bool(row.get("archived")), "fork": bool(row.get("fork")),
+                "url": row.get("html_url", ""), "updated_at": row.get("updated_at", ""),
+                "size_bytes": int(row.get("size") or 0) * 1024,
+                "features": [name for name, enabled in {
+                    "issues": row.get("has_issues"), "pull_requests": row.get("has_pull_requests"),
+                    "wiki": row.get("has_wiki"), "projects": row.get("has_projects"),
+                }.items() if enabled],
+            } for row in repositories],
+            capabilities={"organizations": True, "pull_requests": True, "actions": True,
+                          "self_managed": True, "forgejo_compatible": True},
+            complete=organizations_complete and repositories_complete,
+            requests=1 + organization_requests + repository_requests,
+        )
+        return urirun.ok(**twin, twin_fact=twin_fact(twin, "gitea://host/account/query/twin"))
+    except (RuntimeError, ValueError) as error:
+        return urirun.fail(str(error), provider="gitea", mutation_attempted=False)
 
 
 @conn.handler("repository/query/snapshot", isolated=True, meta={"label": "Gitea repository snapshot"})
@@ -215,7 +277,7 @@ def _version() -> str:
     try:
         return version("urirun-connector-gitea")
     except Exception:
-        return "0.1.0"
+        return "0.2.0"
 
 
 def urirun_bindings() -> dict[str, Any]:

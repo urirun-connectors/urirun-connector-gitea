@@ -13,6 +13,7 @@
   "uriSchemes": ["gitea"],
   "routes": [
     "gitea://host/auth/query/status",
+    "gitea://host/account/query/twin",
     "gitea://host/repository/query/snapshot",
     "gitea://host/change-request/command/close",
     "gitea://host/branch/command/archive",

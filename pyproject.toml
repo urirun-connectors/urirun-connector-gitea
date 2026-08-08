@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "urirun-connector-gitea"
-version = "0.1.0"
+version = "0.2.0"
 description = "Gitea and Forgejo URI Process connector with normalized forge receipts"
 readme = "README.md"
 requires-python = ">=3.10"
