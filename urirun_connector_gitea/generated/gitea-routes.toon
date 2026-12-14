@@ -1,0 +1,10 @@
+# wellmanifest.registry/toon@1 projection=GITEA_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[8]{id,uri,source_kind,effects}:
+  gitea://host/account/query/twin,gitea://host/account/query/twin,connector,read
+  gitea://host/auth/query/status,gitea://host/auth/query/status,connector,read
+  gitea://host/branch/command/archive,gitea://host/branch/command/archive,connector,write
+  gitea://host/branch/command/delete,gitea://host/branch/command/delete,connector,write
+  gitea://host/branch/command/restore,gitea://host/branch/command/restore,connector,write
+  gitea://host/change-request/command/close,gitea://host/change-request/command/close,connector,write
+  gitea://host/doctor/query/report,gitea://host/doctor/query/report,connector,read
+  gitea://host/repository/query/snapshot,gitea://host/repository/query/snapshot,connector,read
