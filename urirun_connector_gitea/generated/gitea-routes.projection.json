@@ -1,0 +1,110 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "read"
+      ],
+      "id": "gitea://host/account/query/twin",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/account/query/twin"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "read"
+      ],
+      "id": "gitea://host/auth/query/status",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/auth/query/status"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "write"
+      ],
+      "id": "gitea://host/branch/command/archive",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/branch/command/archive"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "write"
+      ],
+      "id": "gitea://host/branch/command/delete",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/branch/command/delete"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "write"
+      ],
+      "id": "gitea://host/branch/command/restore",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/branch/command/restore"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "write"
+      ],
+      "id": "gitea://host/change-request/command/close",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/change-request/command/close"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "read"
+      ],
+      "id": "gitea://host/doctor/query/report",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:ec1860b85ec3e1527aebac29eb58aa60e434cbb2b6d9119a3be5cbe91e52ee91",
+      "effects": [
+        "read"
+      ],
+      "id": "gitea://host/repository/query/snapshot",
+      "scheme": "gitea",
+      "source_id": "GITEA_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_gitea/connector.manifest.json",
+      "uri": "gitea://host/repository/query/snapshot"
+    }
+  ],
+  "entry_count": 8,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "GITEA_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_gitea/connector.registry.policy",
+  "spec_sha256": "sha256:e1f2b83902c5d45ba797070621642be031845629e936ae2b0107c44b29416555",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}

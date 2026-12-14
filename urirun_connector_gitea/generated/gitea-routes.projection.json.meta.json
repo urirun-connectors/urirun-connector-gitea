@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:d850dd64dd7e44aafbc6ff7a94c35c0a0c95ea06690c84f849ece63e2b50ccf4",
+  "entryCount": 8,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:b6b173050887cbc6c6b41aecb5e60e998393a6e0d67d259543705b3a657d45cf",
+      "format": "toon@1",
+      "path": "urirun_connector_gitea/generated/gitea-routes.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "GITEA_ROUTES_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:281331201dcaa94346543b59c30491720670a26c9ea612c5ea4bcda17ecaf5aa",
+  "source": "urirun_connector_gitea/connector.registry.policy",
+  "specSha256": "sha256:e1f2b83902c5d45ba797070621642be031845629e936ae2b0107c44b29416555",
+  "target": "urirun_connector_gitea/generated/gitea-routes.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.registry/connectors/v1"
+}
